@@ -1,0 +1,8 @@
+build/
+.west/
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+*.map
