@@ -1,0 +1,14 @@
+/ {
+    aliases {
+        sensor-pir = &meu_pir;
+    };
+
+    entradas_customizadas {
+        compatible = "gpio-keys";
+        meu_pir: pir_pin {
+            /* Adicionamos o | GPIO_PULL_DOWN no final da linha abaixo */
+            gpios = <&gpio0 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+            label = "Sensor de Presenca PIR";
+        };
+    };
+};
