@@ -69,8 +69,6 @@ Os projetos que usam Wi-Fi/MQTT (`teste_completo` e `teste_bh1750`) têm as cred
 
 Antes de compilar, edite esses valores para o seu ambiente (IP do broker MQTT, token do dispositivo no ThingsBoard, SSID/senha do Wi-Fi).
 
-> ⚠️ Por serem credenciais reais hardcoded no código, evite publicar/expor este repositório publicamente sem antes trocá-las ou movê-las para um arquivo não versionado.
-
 ## Mapeamento de pinos (ESP32-S3)
 
 Definido nos arquivos `app.overlay` de cada projeto:
