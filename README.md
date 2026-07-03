@@ -131,7 +131,9 @@ Um classificador binário (PyTorch, MLP 64→32→16 com BatchNorm/Dropout) que 
 
 ### Dados de entrada
 
-O script espera um arquivo `dataset.csv` na pasta `ia_manutencao_preditiva/` (não versionado — cada execução usa a base de dados local) com, no mínimo, as colunas:
+O repositório inclui em [`street_light_fault_prediction_dataset.csv`](street_light_fault_prediction_dataset.csv), na raiz, a base de dados usada para treinar e validar o modelo (34.310 leituras de lâmpadas, incluindo casos normais e com falha). Para treinar o modelo, copie (ou aponte) esse arquivo como `ia_manutencao_preditiva/dataset.csv` — esse caminho específico não é versionado (fica no `.gitignore`), pois cada execução pode usar uma base local diferente.
+
+O script espera um arquivo `dataset.csv` na pasta `ia_manutencao_preditiva/` com, no mínimo, as colunas:
 
 | Coluna | Descrição |
 |---|---|
