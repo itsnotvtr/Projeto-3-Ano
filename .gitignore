@@ -6,3 +6,14 @@ build/
 *.bin
 *.hex
 *.map
+
+# ferramentas locais
+.claude/
+
+# Python / modelo de ML
+__pycache__/
+*.pyc
+venv/
+.venv/
+ia_manutencao_preditiva/dataset.csv
+ia_manutencao_preditiva/matriz_etapa_*.png

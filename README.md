@@ -1,8 +1,19 @@
 # Projeto 3º Ano — Estação IoT com ESP32-S3 (Zephyr RTOS)
 
-Projeto de Internet das Coisas (IoT) desenvolvido com **Zephyr RTOS** para uma placa **ESP32-S3**, integrando múltiplos sensores e enviando os dados via **Wi-Fi/MQTT** para o **ThingsBoard**.
+Projeto de Internet das Coisas (IoT) desenvolvido com **Zephyr RTOS** para uma placa **ESP32-S3**, integrando múltiplos sensores e enviando os dados via **Wi-Fi/MQTT** para o **ThingsBoard**. O repositório tem duas partes:
 
-O repositório é dividido em vários subprojetos, cada um representando uma etapa da evolução do projeto — do teste isolado de um sensor até a estação completa com todos os sensores integrados.
+1. **Firmware** (`teste_*`) — leitura dos sensores e publicação de telemetria, detalhado abaixo.
+2. **Manutenção preditiva** (`ia_manutencao_preditiva/`) — um modelo de rede neural (PyTorch) que classifica, a partir das leituras elétricas, se uma lâmpada está operando normalmente ou apresenta falha.
+
+## Diagrama de blocos
+
+![Diagrama de blocos do firmware](docs/diagrama-blocos.png)
+
+Fluxo completo (sensores → ESP32-S3 → Wi-Fi/MQTT → ThingsBoard) do projeto `teste_completo`. Fonte editável em [`docs/diagrama-blocos.svg`](docs/diagrama-blocos.svg).
+
+## Firmware (Zephyr RTOS)
+
+O firmware é dividido em vários subprojetos, cada um representando uma etapa da evolução do projeto — do teste isolado de um sensor até a estação completa com todos os sensores integrados.
 
 ## Sensores utilizados
 
@@ -28,6 +39,10 @@ Cada subprojeto é um app Zephyr independente, contendo:
 ├── app.overlay      # device tree overlay (pinos, sensores, barramentos)
 └── src/main.c       # código-fonte da aplicação
 ```
+
+Demais pastas do repositório:
+- **`docs/`** — diagrama de blocos e material de apoio (imagens exportadas).
+- **`ia_manutencao_preditiva/`** — modelo de manutenção preditiva, descrito na última seção deste README.
 
 ## Pré-requisitos
 
@@ -100,4 +115,44 @@ Definido nos arquivos `app.overlay` de cada projeto:
   "movimento": 0
 }
 ```
+
+## Manutenção preditiva (`ia_manutencao_preditiva/`)
+
+Um classificador binário (PyTorch, MLP 64→32→16 com BatchNorm/Dropout) que recebe leituras elétricas e ambientais de lâmpadas e prevê se o estado é **normal** ou **falha**. A ideia é usar as mesmas grandezas que o `teste_completo` já publica via MQTT (potência, tensão, corrente, temperatura) como entrada para detectar anomalias antes que a falha aconteça.
+
+### Pré-requisitos
+
+- Python 3.10+
+- Dependências em [`ia_manutencao_preditiva/requirements.txt`](ia_manutencao_preditiva/requirements.txt):
+  ```bash
+  pip install -r ia_manutencao_preditiva/requirements.txt
+  ```
+- GPU CUDA é opcional — o script cai para CPU automaticamente se não houver GPU disponível.
+
+### Dados de entrada
+
+O script espera um arquivo `dataset.csv` na pasta `ia_manutencao_preditiva/` (não versionado — cada execução usa a base de dados local) com, no mínimo, as colunas:
+
+| Coluna | Descrição |
+|---|---|
+| `bulb_number` | identificador da lâmpada (descartado no treino) |
+| `timestamp` | data/hora da leitura (descartado no treino) |
+| `power_consumption (Watts)` | potência consumida |
+| `voltage_levels (Volts)` | tensão |
+| `current_fluctuations (Amperes)` | corrente |
+| `temperature (Celsius)` | temperatura |
+| `current_fluctuations_env (Amperes)` | corrente do ambiente |
+| `environmental_conditions` | condição ambiental (categórica) |
+| `fault_type` | rótulo de falha (qualquer valor > 0 é tratado como falha) |
+
+A partir dessas colunas o script deriva três features físicas adicionais (`calculated_power`, `apparent_resistance`, `thermal_stress`) antes do treino.
+
+### Como rodar
+
+```bash
+cd ia_manutencao_preditiva
+python treino_proj_integrativo.py
+```
+
+O script faz o split 80/10/10 (treino/validação/teste), treina por 100 épocas com early-stopping implícito (guarda os melhores pesos pela acurácia de validação), calcula o limiar ótimo de classificação via curva precisão-recall e imprime o relatório de classificação final no console. Também gera três matrizes de confusão (`matriz_etapa_treino.png`, `matriz_etapa_validacao.png`, `matriz_etapa_teste.png`) na mesma pasta — esses PNGs são artefatos de cada execução e não ficam versionados no repositório.
 
