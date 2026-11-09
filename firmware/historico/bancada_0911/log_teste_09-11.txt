@@ -1,0 +1,182 @@
+ESP-ROM:esp32s3-20210327
+
+PIR=0 lux=94 natural=94 rele=0 T=20.56C falha=0
+RELE    : LIGADO (presenca + escuro)
+
+PIR=1 lux=92 natural=92 rele=1 T=20.56C falha=0
+
+PIR=0 lux=92 natural=90 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.62C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=91 natural=89 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.62C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=90 natural=88 rele=1 T=20.56C falha=0
+
+PIR=1 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=1 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=90 natural=88 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=1 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=87 rele=1 T=20.56C falha=0
+
+PIR=0 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=88 natural=86 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=1 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=1 lux=86 natural=84 rele=1 T=20.56C falha=0
+
+PIR=0 lux=86 natural=84 rele=1 T=20.56C falha=0
+
+PIR=0 lux=85 natural=83 rele=1 T=20.56C falha=0
+
+PIR=0 lux=85 natural=83 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=85 natural=83 rele=1 T=20.56C falha=0
+
+PIR=0 lux=85 natural=83 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=87 natural=85 rele=1 T=20.56C falha=0
+
+PIR=0 lux=86 natural=84 rele=1 T=20.56C falha=0
+RELE    : DESLIGADO (sem movimento)
+
+PIR=0 lux=86 natural=86 rele=0 T=20.56C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.56C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.56C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.50C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.56C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.50C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.50C falha=0
+
+PIR=0 lux=88 natural=88 rele=0 T=20.56C falha=0
+
+PIR=0 lux=88 natural=88 rele=0 T=20.50C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.56C falha=0
+
+PIR=0 lux=89 natural=89 rele=0 T=20.56C falha=0
+
+PIR=0 lux=88 natural=88 rele=0 T=20.50C falha=0
+
+PIR=0 lux=89 natural=89 rele=0 T=20.56C falha=0
+
+PIR=0 lux=88 natural=88 rele=0 T=20.50C falha=0
+
+PIR=0 lux=89 natural=89 rele=0 T=20.50C falha=0
+
+PIR=0 lux=89 natural=89 rele=0 T=20.50C falha=0
+
+PIR=0 lux=88 natural=88 rele=0 T=20.50C falha=0
+
+PIR=0 lux=88 natural=88 rele=0 T=20.50C falha=0
+
+PIR=0 lux=87 natural=87 rele=0 T=20.50C falha=0
+
+PIR=0 lux=88 natural=88 rele=0 T=20.50C falha=0
+
+PIR=0 lux=86 natural=86 rele=0 T=20.56C falha=0
+RELE    : LIGADO (presenca + escuro)
+
+PIR=0 lux=88 natural=83 rele=1 T=20.56C falha=0
+
+PIR=0 lux=89 natural=84 rele=1 T=20.50C falha=0
+
+PIR=0 lux=90 natural=85 rele=1 T=20.50C falha=0
+
+PIR=0 lux=90 natural=85 rele=1 T=20.50C falha=0
+
+PIR=0 lux=90 natural=85 rele=1 T=20.50C falha=0
+RELE    : DESLIGADO (sem movimento)
+
+PIR=0 lux=89 natural=89 rele=0 T=20.50C falha=0
+
+PIR=0 lux=90 natural=90 rele=0 T=20.50C falha=0
+RELE    : LIGADO (presenca + escuro)
+ALERTA  : rel�� ligado mas a luz n��o subiu (+0 lux)
+
+PIR=0 lux=89 natural=89 rele=1 T=20.50C falha=1
+
+PIR=0 lux=90 natural=90 rele=1 T=20.50C falha=1
+
+PIR=0 lux=149 natural=149 rele=1 T=20.50C falha=1
+
+PIR=0 lux=342 natural=342 rele=1 T=20.50C falha=1
+RELE    : DESLIGADO (luz natural suficiente)
+
+PIR=0 lux=375 natural=375 rele=0 T=20.50C falha=1
+
+PIR=0 lux=91 natural=91 rele=0 T=20.50C falha=1
+
+PIR=0 lux=89 natural=89 rele=0 T=20.50C falha=1
+
+PIR=0 lux=88 natural=88 rele=0 T=20.50C falha=1
+RELE    : LIGADO (presenca + escuro)
+
+PIR=1 lux=85 natural=85 rele=1 T=20.50C falha=1
+ALERTA  : rel�� ligado mas a luz n��o subiu (+0 lux)
+
+PIR=0 lux=88 natural=88 rele=1 T=20.50C falha=1
+
+PIR=1 lux=88 natural=88 rele=1 T=20.50C falha=1
+
+PIR=0 lux=89 natural=89 rele=1 T=20.44C falha=1
+
+PIR=0 lux=89 natural=89 rele=1 T=20.50C falha=1
+
+PIR=0 lux=89 natural=89 rele=1 T=20.50C falha=1
+
+PIR=0 lux=87 natural=87 rele=1 T=20.50C falha=1
