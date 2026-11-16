@@ -1,0 +1,11 @@
+/* I2C da PROTOBOARD: SDA = GPIO4, SCL = GPIO5 (o contrario da PCB).
+ *   west build ... -- -DEXTRA_DTC_OVERLAY_FILE=i2c_protoboard.overlay */
+&pinctrl {
+    i2c0_default: i2c0_default {
+        group1 {
+            pinmux = <I2C0_SDA_GPIO4>,
+                     <I2C0_SCL_GPIO5>;
+            bias-pull-up;
+        };
+    };
+};

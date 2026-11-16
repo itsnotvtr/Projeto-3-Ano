@@ -1,0 +1,14 @@
+/* Opcional: console pela porta USB NATIVA da placa (USB JTAG/serial 303a:1001).
+ * Use em placas sem a ponte UART (CH340/CH343):
+ *   west build ... -- -DEXTRA_DTC_OVERLAY_FILE=usb_console.overlay
+ * Sem isto, o console fica na UART0 (porta "COM" da placa). */
+/ {
+    chosen {
+        zephyr,console = &usb_serial;
+        zephyr,shell-uart = &usb_serial;
+    };
+};
+
+&usb_serial {
+    status = "okay";
+};

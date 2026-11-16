@@ -1,0 +1,59 @@
+#include <zephyr/dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ {
+    aliases {
+        bh1750-sensor = &bh1750;
+        presence-sensor = &pir_sensor;
+        ds18b20-sensor = &ds18b20_sensor;
+    };
+
+    /* 1. Sensor de Presença (GPIO 13) */
+    presence_sensors {
+        compatible = "gpio-keys";
+        pir_sensor: pir_sensor {
+            gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+            label = "PIR_SENSOR";
+        };
+    };
+
+    /* 2. Barramento 1-Wire (GPIO 18) */
+    w1_0: w1-gpio {
+        compatible = "zephyr,w1-gpio";
+        /* GPIO_PULL_UP: igual ao overlay da bancada de 09/11, onde o DS18B20 leu. */
+        gpios = <&gpio0 18 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        ds18b20_sensor: ds18b20@0 {
+            compatible = "maxim,ds18b20";
+            family-code = <0x28>;
+            resolution = <12>;
+            reg = <0>;
+        };
+    };
+};
+
+&pinctrl {
+    /* 3. Pinos do I2C conforme o ESQUEMATICO da PCB (folha "Processamento"):
+     * SCL = GPIO4, SDA = GPIO5. Na protoboard antiga era o contrario
+     * (SDA=GPIO4, SCL=GPIO5): para ela use -DEXTRA_DTC_OVERLAY_FILE=i2c_protoboard.overlay */
+    i2c0_default: i2c0_default {
+        group1 {
+            pinmux = <I2C0_SDA_GPIO5>,
+                     <I2C0_SCL_GPIO4>;
+            bias-pull-up;
+        };
+    };
+};
+&i2c0 {
+    status = "okay";
+    clock-frequency = <100000>;
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-names = "default";
+
+    bh1750: bh1750@23 {
+        compatible = "rohm,bh1750";
+        reg = <0x23>;
+        label = "BH1750";
+    };
+};
