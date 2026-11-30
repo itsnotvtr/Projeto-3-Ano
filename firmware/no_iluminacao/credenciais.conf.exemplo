@@ -1,0 +1,9 @@
+# Copie este arquivo para credenciais_placa01.conf (e credenciais_placa02.conf
+# para a segunda placa) e preencha. Os arquivos credenciais*.conf não vão para
+# o Git (ver .gitignore).
+CONFIG_APP_WIFI_SSID="<SSID_WIFI>"
+CONFIG_APP_WIFI_PSK="<SENHA_WIFI>"
+CONFIG_APP_BROKER_IP="<IP_DO_BROKER>"
+CONFIG_APP_BROKER_PORT=1883
+CONFIG_APP_TB_TOKEN="<TOKEN_DO_DISPOSITIVO>"
+CONFIG_APP_MQTT_CLIENT_ID="ESP32_Lampada_01"

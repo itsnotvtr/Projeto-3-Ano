@@ -1,0 +1,53 @@
+# Configurações do nó de iluminação inteligente.
+# Os valores de rede e do ThingsBoard NÃO ficam no código: cada placa recebe
+# os seus num arquivo credenciais_<placa>.conf (fora do Git), passado no build:
+#   west build ... -- -DEXTRA_CONF_FILE=credenciais_placa01.conf
+# Modelo: credenciais.conf.exemplo
+
+menu "Nó de iluminação inteligente"
+
+config APP_WIFI_SSID
+	string "Nome da rede Wi-Fi (2,4 GHz)"
+	default "<SSID_WIFI>"
+
+config APP_WIFI_PSK
+	string "Senha da rede Wi-Fi"
+	default "<SENHA_WIFI>"
+
+config APP_BROKER_IP
+	string "IP do servidor ThingsBoard (broker MQTT)"
+	default "<IP_DO_BROKER>"
+
+config APP_BROKER_PORT
+	int "Porta MQTT do ThingsBoard"
+	default 1883
+
+config APP_TB_TOKEN
+	string "Token de acesso do dispositivo no ThingsBoard"
+	default "<TOKEN_DO_DISPOSITIVO>"
+	help
+	  Cada placa precisa do seu próprio token (um dispositivo por placa).
+
+config APP_MQTT_CLIENT_ID
+	string "Client ID MQTT (único por placa)"
+	default "ESP32_Lampada_01"
+	help
+	  Dois clientes com o mesmo client ID derrubam a conexão um do outro.
+
+config APP_LUX_LIMIAR
+	int "Limiar de luz para acender (lux)"
+	default 100
+	help
+	  Com presença e iluminância medida até este valor, o relé liga.
+
+config APP_TEMPO_RELE_S
+	int "Tempo que o relé fica ligado após o último movimento (s)"
+	default 30
+
+config APP_TESTE_NO_BOOT
+	bool "Roda um teste de lâmpada ao conectar (só para bancada)"
+	default n
+
+endmenu
+
+source "Kconfig.zephyr"
