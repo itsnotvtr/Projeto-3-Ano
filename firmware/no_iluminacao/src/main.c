@@ -570,7 +570,7 @@ int main(void)
             printk("DS18B20 : SEM LEITURA (fetch=%d)\n", rc_temp);
         }
 
-        if (presenca && luminosidade <= LUMINOSIDADE_LIMITE) {
+        if (presenca && (tempo_rele_ativo > 0 || luminosidade <= LUMINOSIDADE_LIMITE)) {
             rele_set(true);
             tempo_rele_ativo = TEMPO_RELE_SEGUNDOS;
             printk("LOGICA  : Relé LIGADO (Motivo: Presenca + Escuro)\n");
