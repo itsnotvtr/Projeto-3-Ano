@@ -15,8 +15,8 @@ __pycache__/
 *.pyc
 venv/
 .venv/
-ia_manutencao_preditiva/dataset.csv
-ia_manutencao_preditiva/matriz_etapa_*.png
+historico/ia_manutencao_preditiva/dataset.csv
+historico/ia_manutencao_preditiva/matriz_etapa_*.png
 
 # credenciais de cada placa (Wi-Fi, token do ThingsBoard) — nunca versionar
 credenciais*.conf
