@@ -26,6 +26,8 @@ firmware/
   historico/
     bancada_0911/           firmware do teste de bancada de 09/11 (lógica do relé)
     primeiro_semestre/      testes de sensores e telemetria do 1º semestre
+hardware/
+  pcb_altium/               projeto da PCB no Altium Designer (esquemáticos e layout)
 coordenador/
   teste_lamparinas.py       calibração e teste de lâmpada pelo ThingsBoard
 docs/
